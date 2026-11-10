@@ -1,8 +1,8 @@
 {
-  "version": "2.0.0",
+  "version": "2.1.0",
   "status": "stable",
-  "date": "2026-10-06",
-  "cliBaseline": "2.7.1",
+  "date": "2026-11-10",
+  "cliBaseline": "2.8.0",
   "helperNodeEngine": ">=20",
   "unverified": [
     "Supabase staging E2E",

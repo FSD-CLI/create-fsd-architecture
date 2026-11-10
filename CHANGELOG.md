@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+No changes yet.
+
+## 2.1.0 — 2026-11-10
+
+- Update the verified CLI baseline to published 2.8.0; installing the Skill does
+  not upgrade a project's CLI. Skill and CLI version numbers are independent.
+- Route explanation, onboarding and Git activity requests to explain/history,
+  with version gates, file-touch semantics and app/shared segment boundaries.
+- Preserve read-only review scope: --tour writes ONBOARDING.md; --force requires
+  intended replacement. Do not initialize Git just to obtain a history report.
+- Document 2.8.0 package-name and target flags; Web remains the only implemented
+  target. Preserve existing helper behavior and broader verification limits.
+
 - Move the CLI baseline to published 2.7.1. Batch, `--segments`, `--root`,
   `shared ui|api`, presets, `--auth-provider supabase`, and
   `check --architecture` are documented as 2.7.0+ instead of candidate-only,

@@ -7,6 +7,9 @@ business behavior after inspecting generated output.
 
 | Natural-language intent | Supported interpretation | CLI action |
 | --- | --- | --- |
+| “Explain this project” | Read the stack and layer summary | `explain` (CLI 2.8.0+); no generation. |
+| “Create onboarding documentation” | Write a project tour | `explain --tour` (CLI 2.8.0+); preserve existing ONBOARDING.md unless replacement is intended. |
+| “Show recent FSD activity” | Read Git file-touch counts and timeline | `history --limit 20` (CLI 2.8.0+); no Git initialization or commits. |
 | “Create a cart feature” | Feature slice named `cart` | `-g feature cart` |
 | “Create a product entity” | Entity slice named `product` | `-g entity product` |
 | “Create a reusable header section” | Usually a widget named `site-header` | Inspect composition first, then `-g widget site-header` when it is a large reusable UI block. |

@@ -1,6 +1,6 @@
 # Verified command reference
 
-This reference describes `create-fsd-architecture` 2.7.1, rechecked against the
+This reference describes `create-fsd-architecture` 2.8.0, rechecked against the
 published package's `--help` and generator source. Recheck `--help` and the
 installed version before assuming another release has the same contract. Flags
 marked **2.7.0+** do not exist in older installations; never retry them there.
@@ -33,6 +33,8 @@ Supported create options:
 | --- | --- |
 | `-f, --framework <id>` | Choose `react-vite`, `nextjs`, `vue-vite`, `nuxt`, or `sveltekit`. `--template` is an accepted alias for `--framework`. |
 | `-y, --yes` | Accept defaults. Requires both a project name and `--framework`. |
+| `--package-name <name>` | CLI 2.8.0+: valid npm name independent of the project folder; otherwise the CLI normalizes the project name. |
+| `--target <target>` | CLI 2.8.0+: only `web` is implemented. `multi-web`, `mobile`, and `universal` are rejected; `--monorepo`/`--mobile` are unavailable-target shorthands, not working generators. |
 | `--package-manager <id>` | Choose `npm`, `pnpm`, `yarn`, or `bun`. |
 | `--api-client <id>` | Choose `axios` or `fetch`. |
 | `--server-state <id>` | Choose a value supported by the selected framework. |
@@ -132,6 +134,49 @@ npx create-fsd-architecture@latest check --architecture   # 2.7.0+
   adapter source root and propagates its failure. It installs nothing.
 
 These commands inspect; they do not initialize an existing application.
+
+## Explain and trace a project (CLI 2.8.0+)
+
+Run from the application root after checking the installed version/help:
+
+```bash
+npx create-fsd-architecture@2.8.0 explain
+npx create-fsd-architecture@2.8.0 history
+npx create-fsd-architecture@2.8.0 history --limit 20
+```
+
+- `explain` reads the resolved configuration and immediate layer directories.
+  It reports stack choices and slices for pages/widgets/features/entities;
+  app/shared directories are segments and excluded from the total slice count.
+  Configuration describes the selected stack, not proof that the application
+  actually uses every library correctly. This is not import-boundary validation.
+- `history` reads Git without changing files. It samples the last 50 commits by
+  default; `--limit <positive integer>` and `--limit=20` are supported. A touch
+  is one changed file in a sampled commit, not one distinct commit or a line
+  count. Three changed files in a layer contribute three touches.
+- The report includes a per-layer summary, the top five most-touched slices and
+  an oldest-first timeline of the sample. App/shared segments do not enter the
+  slice ranking. Activity does not prove defects, complexity or architectural
+  quality. Files outside the app's FSD source root count as other; nested projects
+  and Windows junctions/symlinked checkouts are supported.
+- Outside Git, history fails; a Git repository with no commits prints a note and
+  exits successfully. Do not run git init or create commits merely to make a
+  requested read-only report succeed.
+
+For a user-requested onboarding file:
+
+```bash
+npx create-fsd-architecture@2.8.0 explain --tour
+```
+
+This writes ONBOARDING.md in the project root and refuses an existing file.
+Inspect the existing content; use `explain --tour --force` only when replacement
+is authorized. There is no --dry-run for explain/history. Do not add invented
+flags, use tour during a read-only review, or treat --force as an upgrade.
+
+On CLI versions below 2.8.0, inspect configuration/tree/Git directly within the
+requested scope or recommend upgrading; do not claim these commands exist.
+Installing this skill does not upgrade the project's CLI.
 
 ## Upgrade CLI-owned tooling
 

@@ -1,8 +1,8 @@
 ---
 name: fsd-cli
-description: Inspect, scaffold, implement, review, and incrementally migrate Feature-Sliced Design applications with create-fsd-architecture. Use for FSD project or slice work, architectural ownership decisions, auth integration, managed tooling upgrades, or release verification; preserve existing application behavior and verify the actual CLI capabilities before commands.
+description: Inspect, explain, trace Git history, scaffold, implement, review, and incrementally migrate Feature-Sliced Design applications with create-fsd-architecture. Use for FSD project or slice work, architectural ownership decisions, auth integration, managed tooling upgrades, or release verification; preserve existing application behavior and verify the actual CLI capabilities before commands.
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
 # FSD CLI — implementation skill
@@ -22,7 +22,8 @@ its framework hints are not permission to mutate or proof of FSD compliance.
 
 Check the installed CLI version/help and read
 [commands.md](references/commands.md) before composing commands. The reference
-matches CLI 2.7.1. Batch, `--segments`, `--root`, `shared ui|api`, presets,
+matches CLI 2.8.0. `explain` and `history` require 2.8.0 or later. Batch,
+`--segments`, `--root`, `shared ui|api`, presets,
 `--auth-provider supabase`, and `check --architecture` need CLI 2.7.0 or later;
 an older installation lacks them, so check `--version` first.
 
@@ -37,6 +38,7 @@ an older installation lacks them, so check `--version` first.
 | Auth or Supabase integration | [auth-supabase.md](references/auth-supabase.md), applicable framework guide |
 | Existing non-CLI app migration | [existing-projects.md](references/existing-projects.md), [migration-workflow.md](references/migration-workflow.md) |
 | Architectural review or import problems | [architecture-review.md](references/architecture-review.md) |
+| Explain the project, generate onboarding or inspect recent Git activity | commands: explain/history; --tour writes a file |
 | Upgrade proven CLI-owned tooling | commands, existing-project safety rules |
 | Publish/tag or verify an artifact | [release-workflow.md](references/release-workflow.md) |
 | A concrete failed operation | [troubleshooting.md](references/troubleshooting.md) |
@@ -81,6 +83,10 @@ the user's requested change requires a justified migration.
 - Follow [security.md](references/security.md): never read or report secret
   values, never weaken hooks/lint/CI to pass, and never run unfamiliar project
   scripts or unpinned downloads without approval.
+- `explain` and `history` are read-only CLI reports, not architecture audits.
+  `explain --tour` writes ONBOARDING.md; do not replace an existing file with
+  --force unless replacement is within the user's intent. Neither report creates
+  slices or proves runtime stack/backend behavior.
 - The optional helpers are read-only diagnostics. They do not install packages,
   execute project scripts, create ownership or apply migrations. Their documented
   limits must accompany any finding derived from them.

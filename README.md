@@ -23,7 +23,7 @@ npx skills add FSD-CLI/create-fsd-architecture --skill fsd-cli
 That unpinned command follows the repository default branch. For the stable v2 tag:
 
 ```bash
-npx skills@1.7.0 add https://github.com/FSD-CLI/create-fsd-architecture/tree/v2.0.0/skills/fsd-cli --skill fsd-cli
+npx skills@1.7.0 add https://github.com/FSD-CLI/create-fsd-architecture/tree/v2.1.0/skills/fsd-cli --skill fsd-cli
 ```
 
 Installer 1.7.0 requires Node >=22.20.0. The dependency-free helpers support Node
@@ -34,7 +34,8 @@ Installer 1.7.0 requires Node >=22.20.0. The dependency-free helpers support Nod
 - Create supported Feature-Sliced Design projects.
 - Generate feature, entity, widget, and page slices.
 - Generate the supported complete authentication feature scaffold.
-- Inspect project configuration and health.
+- Inspect project configuration and health; explain the stack and slices, write
+  requested onboarding tours, and inspect recent Git file-touch activity.
 - Preview and apply safe CLI-owned upgrades.
 - Audit and guide incremental migration of existing non-CLI applications.
 - Keep unsupported commands and framework behavior explicit.
@@ -49,14 +50,15 @@ portable Agent Skill and read-only diagnostic helpers; it does not publish a CLI
 
 ## Release status
 
-The current stable release is `v2.0.0`. Previous beta tags remain available.
+The current stable release is `v2.1.0`. Previous beta tags remain available.
 Stable refers to the documented workflows and helpers, not certification of all
 agent providers, arbitrary migrations, or live Supabase backends.
-The tag can be installed before the candidate branch merges; an unpinned install
-still follows main. See [changelog](CHANGELOG.md) and
-[v2 validation scope](docs/qa/SKILL-V2-VALIDATION.md).
+See [changelog](CHANGELOG.md) and the historical
+[v2 validation scope](docs/qa/SKILL-V2-VALIDATION.md) and
+[2.1 command-contract validation](docs/qa/SKILL-2.1-VALIDATION.md).
 
-- CLI contract rechecked against published `create-fsd-architecture@2.7.1` on 2026-10-29 (unreleased on `main`; the `v2.0.0` tag still describes 2.6.1).
+- CLI contract updated to published `create-fsd-architecture@2.8.0` on 2026-11-10.
+  Explain/history require CLI 2.8.0+; installing the Skill does not update the CLI.
 - Published-package create, generate, doctor/check and generated builds passed
   locally for React/Vite and Next.js with npm on macOS. This does not verify
   every framework, package manager or agent integration.
